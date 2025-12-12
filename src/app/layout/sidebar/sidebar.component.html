@@ -1,0 +1,37 @@
+<div class="sidebar" [class.expanded]="sidebarExpanded" [class.collapsed]="!sidebarExpanded">
+  <div class="sidebar_inner">
+    <!-- Sidebar Header -->
+    <div class="sidebar_header">
+      <div class="sidebar_brand" *ngIf="sidebarExpanded">
+        <img src="assets/icons/brand-icon.svg" alt="Logo" class="sidebar_brand_logo">
+        <span class="sidebar_brand__name" *ngIf="sidebarExpanded">Prompt SecureLock</span>
+      </div>
+
+      <button 
+        class="sidebar_toggle__btn"
+        (click)="toggleSidebar()"
+        title="Collapse sidebar"
+        >
+        <img src="assets/icons/curve-white-icon.svg" alt="" class="sidebar_toggle_icon">
+      </button>
+    </div>
+    
+    <div class="sidebar_menu__wrapper">
+      <div id="sidebarAccordion" class="accordion">
+        <ul class="sidebar_menuitems">
+          <app-menu-item
+            *ngFor="let item of menuData"
+            [item]="item"
+            [level]="1"
+            parentId="sidebarAccordion"
+            [isSidebarExpanded]="sidebarExpanded">
+          </app-menu-item>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar_bottom_logo">
+      <img src="assets/icons/prompt-logo.svg" alt="">
+    </div>
+  </div>
+</div>

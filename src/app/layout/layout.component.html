@@ -1,0 +1,18 @@
+<div class="main_layout">
+  <!-- Sidebar -->
+  <div>
+    <app-sidebar [menuData]="menuItems" (menuItemSelected)="onItemSelected($event)"></app-sidebar>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="inner_layout">
+    <!-- Top Navbar -->
+    <app-navbar></app-navbar>
+
+    <!-- Dashboard Content -->
+    <div class="main_content">
+      <router-outlet></router-outlet>
+
+    </div>
+  </div>
+</div>

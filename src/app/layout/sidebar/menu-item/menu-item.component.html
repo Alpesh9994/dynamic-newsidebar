@@ -1,0 +1,64 @@
+<li class="sidebar_menuitem" >
+
+  <a  *ngIf="!isParent" 
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      #rla="routerLinkActive"
+      class="sidebar_menu" 
+      [ngClass]="{'level-1' : level === 1}"
+      [class.active]="rla.isActive"
+      [style.padding-left]="level > 1 ? (level - 1) * 15 + 'px' : null"
+      [style.fontWeight]="level > 1 ? '300' : '500'"
+      [title]="item.label"
+  >
+    <img 
+      *ngIf="level === 1"
+      [src]="getIconPath(item.icon)" 
+      [alt]="item.icon" 
+      class="menu_item__icon" 
+    />
+    <span *ngIf="isSidebarExpanded && level > 1" class="sidebar_submenu__bullet"></span>
+    <span *ngIf="isSidebarExpanded" class="menu_item__label">{{ item.label }}</span>
+  </a>
+
+  <div *ngIf="isParent" class="submenu_parent">
+    <a  class="sidebar_menu"
+        [class.active-parent]="isAnyChildActive(item)"
+        [ngClass]="{'level-1' : level === 1}"
+        (click)="toggleMenu(accordionId)"
+        [style.padding-left]="level > 1 ? (level - 1) * 15 + 'px' : null"
+        [style.fontWeight]="level > 1 ? '300' : '500'"
+        data-toggle="collapse"
+        [attr.data-target]="'#' + accordionId"
+        [attr.aria-controls]="accordionId" 
+        [attr.aria-expanded]="isOpen[accordionId] ? 'true' : 'false'"
+        [title]="item.label"
+    >
+
+      <img 
+        *ngIf="level === 1"
+        [src]="getIconPath(item.icon)" 
+        [alt]="item.icon" 
+        class="menu_item__icon" 
+      />
+      <span *ngIf="isSidebarExpanded && level > 1" class="sidebar_submenu__bullet"></span>
+      <span *ngIf="isSidebarExpanded" class="menu_item__label">{{ item.label }}</span>
+
+      <img *ngIf="isSidebarExpanded" src="assets/icons/curve-white-icon.svg" alt="" class="submenu_item__toggle">
+    </a>
+
+    <div class="collapse" 
+        [attr.id]="accordionId" 
+        [attr.data-parent]="level === 1 ? '#sidebarAccordion' : '#' + parentId">
+      <ul class="sidebar_menuitems" [attr.id]="nextAccordionId">
+        <app-menu-item
+          *ngFor="let child of item.children"
+          [item]="child"
+          [level]="level + 1"
+          [parentId]="nextAccordionId"
+          [isSidebarExpanded]="isSidebarExpanded">
+        </app-menu-item>
+      </ul>
+    </div>
+  </div>
+</li>
